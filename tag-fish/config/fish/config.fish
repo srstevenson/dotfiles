@@ -14,3 +14,9 @@ set -gx HOMEBREW_NO_INSECURE_REDIRECT 1
 bind ctrl-g edit_command_buffer
 
 abbr rg rg -S
+
+if set -q GHOSTTY_SURFACE_ID
+    alias ssh 'ghostty +ssh'
+else if set -q KITTY_WINDOW_ID
+    alias ssh 'kitten ssh'
+end

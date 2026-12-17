@@ -146,3 +146,9 @@ alias ll="ls --color=auto -hl"
 alias la="ls --color=auto -Ahl"
 
 alias rg="rg -S"
+
+if [[ -v GHOSTTY_SURFACE_ID ]]; then
+  alias ssh="ghostty +ssh"
+elif [[ -v KITTY_WINDOW_ID ]]; then
+  alias ssh="kitten ssh"
+fi
