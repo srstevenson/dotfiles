@@ -43,7 +43,7 @@
 "string.regexp" = { fg = "base0E" }
 "string.special" = { fg = "base0D" }
 "string.special.path" = { fg = "base0D" }
-"string.special.symbol" = { fg = "base08" }
+"string.special.symbol" = { fg = "base0C" }
 "string.special.url" = { fg = "base0D", underline = { style = "line" } }
 "tag" = { fg = "base0D" }
 "tag.builtin" = { fg = "base0D" }
