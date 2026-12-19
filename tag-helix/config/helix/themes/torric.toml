@@ -80,7 +80,7 @@
 "markup.quote" = { fg = "base04", modifiers = ["italic"] }
 "markup.raw" = { fg = "base04" }
 "markup.raw.block" = { fg = "base04" }
-"markup.raw.inline" = { fg = "base04" }
+"markup.raw.inline" = { fg = "base0B" }
 "markup.strikethrough" = { modifiers = ["crossed_out"] }
 "markup.underline" = { underline = { style = "line" } }
 
