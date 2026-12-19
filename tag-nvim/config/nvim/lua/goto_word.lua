@@ -14,19 +14,11 @@ function M.jump()
     if fold_end ~= -1 then
       row = fold_end + 1
     else
-      local line = vim.api.nvim_buf_get_lines(buffer, row - 1, row, false)[1]
-      local offset = 0
-      while true do
-        local match = vim.fn.matchstrpos(line, [[\k\+]], offset)
-        local start, finish = match[2], match[3]
-        if start == -1 then
-          break
-        end
-        local position = vim.fn.screenpos(window, row, start + 1)
+      for _, match in ipairs(vim.fn.matchbufline(buffer, [[\k\+]], row, row)) do
+        local position = vim.fn.screenpos(window, row, match.byteidx + 1)
         if position.row > 0 and position.col > 0 then
-          targets[#targets + 1] = { row = row, start = start }
+          targets[#targets + 1] = match
         end
-        offset = finish
       end
       row = row + 1
     end
@@ -54,7 +46,7 @@ function M.jump()
     for position = 1, width do
       vim.api.nvim_buf_clear_namespace(buffer, namespace, 0, -1)
       for _, candidate in ipairs(targets) do
-        vim.api.nvim_buf_set_extmark(buffer, namespace, candidate.row - 1, candidate.start, {
+        vim.api.nvim_buf_set_extmark(buffer, namespace, candidate.lnum - 1, candidate.byteidx, {
           virt_text = { { candidate.label:sub(position), "GotoWordLabel" } },
           virt_text_pos = "overlay",
           hl_mode = "combine",
@@ -88,7 +80,7 @@ function M.jump()
   if vim.fn.mode():match("[vV\22]") then
     vim.cmd.normal({ args = { "\27" }, bang = true })
   end
-  vim.api.nvim_win_set_cursor(window, { target.row, target.start })
+  vim.api.nvim_win_set_cursor(window, { target.lnum, target.byteidx })
 end
 
 return M
