@@ -40,7 +40,7 @@
 "punctuation.special" = { fg = "base0D" }
 "special" = { fg = "base0D" }
 "string" = { fg = "base0B" }
-"string.regexp" = { fg = "base0E" }
+"string.regexp" = { fg = "base09" }
 "string.special" = { fg = "base0D" }
 "string.special.path" = { fg = "base0D" }
 "string.special.symbol" = { fg = "base0C" }
