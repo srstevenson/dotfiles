@@ -67,8 +67,8 @@
 "markup.heading.6" = { fg = "base0C", modifiers = ["bold"] }
 "markup.heading.marker" = { fg = "base0D" }
 "markup.italic" = { modifiers = ["italic"] }
-"markup.link" = { fg = "base0D" }
-"markup.link.label" = { fg = "base0D" }
+"markup.link" = { fg = "base0C" }
+"markup.link.label" = { fg = "base0C" }
 "markup.link.text" = { fg = "base0C" }
 "markup.link.url" = { fg = "base0D", underline = { style = "line" } }
 "markup.list" = { fg = "base09" }
