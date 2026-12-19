@@ -12,7 +12,7 @@
 "constant.numeric" = { fg = "base09" }
 "constant.numeric.float" = { fg = "base09" }
 "constant.numeric.integer" = { fg = "base09" }
-"constructor" = { fg = "base0D" }
+"constructor" = { fg = "base0C" }
 "function" = { fg = "base0D" }
 "function.builtin" = { fg = "base0D" }
 "function.macro" = { fg = "base0C" }
