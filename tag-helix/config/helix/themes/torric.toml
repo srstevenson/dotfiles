@@ -7,7 +7,7 @@
 "constant" = { fg = "base09" }
 "constant.builtin" = { fg = "base09" }
 "constant.builtin.boolean" = { fg = "base09" }
-"constant.character" = { fg = "base0C" }
+"constant.character" = { fg = "base0B" }
 "constant.character.escape" = { fg = "base0E" }
 "constant.numeric" = { fg = "base09" }
 "constant.numeric.float" = { fg = "base09" }

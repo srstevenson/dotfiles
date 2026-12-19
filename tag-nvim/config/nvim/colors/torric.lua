@@ -131,7 +131,7 @@ vim.api.nvim_set_hl(0, "SnippetTabstop", { fg = base0A, bg = base02, bold = true
 
 -- Legacy syntax
 vim.api.nvim_set_hl(0, "Boolean", { fg = base09 })
-vim.api.nvim_set_hl(0, "Character", { fg = base0C })
+vim.api.nvim_set_hl(0, "Character", { fg = base0B })
 vim.api.nvim_set_hl(0, "Comment", { fg = base04 })
 vim.api.nvim_set_hl(0, "Conditional", { fg = base0E })
 vim.api.nvim_set_hl(0, "Constant", { fg = base09 })
@@ -240,7 +240,7 @@ vim.api.nvim_set_hl(0, "LspSignatureActiveParameter", { bg = base02 })
 vim.api.nvim_set_hl(0, "@attribute", { fg = base0A })
 vim.api.nvim_set_hl(0, "@attribute.builtin", { fg = base0C })
 vim.api.nvim_set_hl(0, "@boolean", { fg = base09 })
-vim.api.nvim_set_hl(0, "@character", { fg = base0C })
+vim.api.nvim_set_hl(0, "@character", { fg = base0B })
 vim.api.nvim_set_hl(0, "@character.special", { fg = base0E })
 vim.api.nvim_set_hl(0, "@comment", { fg = base04 })
 vim.api.nvim_set_hl(0, "@comment.documentation", { fg = base04 })
