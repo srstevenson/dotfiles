@@ -15,7 +15,7 @@
 "constructor" = { fg = "base0D" }
 "function" = { fg = "base0D" }
 "function.builtin" = { fg = "base0D" }
-"function.macro" = { fg = "base09" }
+"function.macro" = { fg = "base0C" }
 "function.method" = { fg = "base0D" }
 "function.special" = { fg = "base0D" }
 "keyword" = { fg = "base0E" }
@@ -33,7 +33,7 @@
 "keyword.storage.type" = { fg = "base0E" }
 "label" = { fg = "base0C" }
 "namespace" = { fg = "base0A" }
-"operator" = { fg = "base0D" }
+"operator" = { fg = "base04" }
 "punctuation" = { fg = "base04" }
 "punctuation.bracket" = { fg = "base04" }
 "punctuation.delimiter" = { fg = "base04" }
@@ -49,12 +49,12 @@
 "tag.builtin" = { fg = "base0D" }
 "tabstop" = { fg = "base0A", bg = "base02", modifiers = ["bold"] }
 "type" = { fg = "base0A" }
-"type.builtin" = { fg = "base0E" }
+"type.builtin" = { fg = "base0A" }
 "type.enum.variant" = { fg = "base0C" }
 "type.parameter" = { fg = "base0A" }
 "variable" = { fg = "base05" }
-"variable.builtin" = { fg = "base08" }
-"variable.other.member" = { fg = "base0D" }
+"variable.builtin" = { fg = "base0C" }
+"variable.other.member" = { fg = "base05" }
 "variable.parameter" = { fg = "base05" }
 
 "markup.bold" = { modifiers = ["bold"] }
