@@ -1,6 +1,6 @@
 vim.loader.enable()
 
-vim.cmd.colorscheme("tomorrow-fleet")
+vim.cmd.colorscheme("torric")
 
 -- Options
 vim.opt.completeopt = { "fuzzy", "menuone", "noselect", "popup" }

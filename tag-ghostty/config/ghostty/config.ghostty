@@ -2,7 +2,7 @@ font-family = JetBrains Mono NL
 font-size = 15
 
 mouse-hide-while-typing = true
-theme = tomorrow-fleet
+theme = torric
 
 shell-integration-features = no-title
 

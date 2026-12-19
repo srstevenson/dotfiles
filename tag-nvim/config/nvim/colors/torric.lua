@@ -6,18 +6,18 @@ local base04 = "#b0b0b0"
 local base05 = "#d0d0d0"
 local base06 = "#e0e0e0"
 local base07 = "#f5f5f5"
-local base08 = "#ec7388"
-local base09 = "#e09b70"
-local base0A = "#ebc88d"
-local base0B = "#a8cc7c"
-local base0C = "#82d2ce"
-local base0D = "#87c3ff"
-local base0E = "#e394dc"
+local base08 = "#cc6666"
+local base09 = "#de935f"
+local base0A = "#f0c674"
+local base0B = "#b5bd68"
+local base0C = "#8abeb7"
+local base0D = "#81a2be"
+local base0E = "#b294bb"
 
 vim.cmd.highlight("clear")
 vim.cmd.syntax("reset")
 
-vim.g.colors_name = "tomorrow-fleet"
+vim.g.colors_name = "torric"
 
 -- Terminal colours
 vim.g.terminal_color_0 = base00
