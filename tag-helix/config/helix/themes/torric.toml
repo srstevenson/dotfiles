@@ -111,7 +111,7 @@
 "ui.bufferline.background" = { bg = "base01" }
 "ui.cursor" = { fg = "base00", bg = "base04" }
 "ui.cursor.insert" = { fg = "base00", bg = "base04" }
-"ui.cursor.match" = { fg = "base09", modifiers = ["bold"] }
+"ui.cursor.match" = { fg = "base0A", bg = "base02", modifiers = ["bold"] }
 "ui.cursor.normal" = { fg = "base00", bg = "base04" }
 "ui.cursor.primary" = { fg = "base00", bg = "base05" }
 "ui.cursor.primary.insert" = { fg = "base00", bg = "base05" }
