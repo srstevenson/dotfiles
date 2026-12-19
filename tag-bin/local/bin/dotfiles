@@ -14,39 +14,32 @@ HOME_DIR = Path.home().resolve()
 
 
 def error(message: str, prefix: str = "error") -> None:
-    """Print an error message with a red prefix."""
     print(f"{FG_RED}{prefix}{FG_RESET}: {message}", file=sys.stderr)
 
 
 def info(message: str, prefix: str = "info") -> None:
-    """Print an informational message with a green prefix."""
     print(f"{FG_GREEN}{prefix}{FG_RESET}: {message}")
 
 
 def find_dotfiles_dir() -> Path:
-    """Find the dotfiles directory."""
     return Path(__file__).resolve().parents[3]
 
 
 def add_dot_prefix(path: Path) -> Path:
-    """Add a dot prefix to the first part of a path."""
     if path.parts[0].startswith("."):
         raise ValueError(f"path already starts with a dot: {path}")
     return Path("." + path.parts[0], *path.parts[1:])
 
 
 def remove_dot_prefix(path: Path) -> Path:
-    """Remove a leading dot from the first part of a path."""
     return Path(path.parts[0].removeprefix("."), *path.parts[1:])
 
 
 def normalise_tag(tag: str) -> str:
-    """Normalise a tag name by removing an optional `tag-` prefix."""
     return tag.removeprefix("tag-")
 
 
 def tag_dirs(dotfiles_dir: Path) -> list[Path]:
-    """List tag directories within the dotfiles directory."""
     return sorted(
         path
         for path in dotfiles_dir.iterdir()
@@ -55,7 +48,6 @@ def tag_dirs(dotfiles_dir: Path) -> list[Path]:
 
 
 def files_in_tag(tag_dir: Path) -> list[Path]:
-    """List files in a tag directory, relative to that directory."""
     return sorted(
         path.relative_to(tag_dir) for path in tag_dir.rglob("*") if path.is_file()
     )
@@ -64,7 +56,6 @@ def files_in_tag(tag_dir: Path) -> list[Path]:
 def import_file(
     dotfiles_dir: Path, source: Path, tag: str, *, dry_run: bool = False
 ) -> None:
-    """Import a dotfile into the repository and replace it with a symlink."""
     source = source.absolute()
 
     if source.is_symlink():
@@ -111,7 +102,6 @@ def import_file(
 def import_files(
     dotfiles_dir: Path, sources: Iterable[Path], tag: str, *, dry_run: bool = False
 ) -> None:
-    """Import multiple files into the repository under a given tag."""
     for source in sources:
         import_file(dotfiles_dir, source, tag, dry_run=dry_run)
 
@@ -119,7 +109,6 @@ def import_files(
 def link_file(
     dotfiles_dir: Path, tag_dir: Path, path: Path, *, dry_run: bool = False
 ) -> None:
-    """Create or verify a symlink from the repo into home."""
     source = tag_dir.joinpath(path)
     target = HOME_DIR.joinpath(add_dot_prefix(path))
 
@@ -152,14 +141,12 @@ def link_file(
 
 
 def link_files(dotfiles_dir: Path, *, dry_run: bool = False) -> None:
-    """Link one tag or all tags from the repository into home."""
     for tag_dir in tag_dirs(dotfiles_dir):
         for path in files_in_tag(tag_dir):
             link_file(dotfiles_dir, tag_dir, path, dry_run=dry_run)
 
 
 def file_status(dotfiles_dir: Path, tag_dir: Path, path: Path) -> None:
-    """Print status of managed file relative to home."""
     source = tag_dir.joinpath(path)
     target = HOME_DIR.joinpath(add_dot_prefix(path))
 
@@ -177,14 +164,12 @@ def file_status(dotfiles_dir: Path, tag_dir: Path, path: Path) -> None:
 
 
 def status(dotfiles_dir: Path) -> None:
-    """List all managed files and their status relative to home."""
     for tag_dir in tag_dirs(dotfiles_dir):
         for path in files_in_tag(tag_dir):
             file_status(dotfiles_dir, tag_dir, path)
 
 
 def parse_arguments() -> argparse.Namespace:
-    """Parse command-line arguments."""
     parser = argparse.ArgumentParser(
         description="Dotfiles manager",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
@@ -238,7 +223,6 @@ def parse_arguments() -> argparse.Namespace:
 
 
 def main() -> None:
-    """Command-line entry point."""
     args = parse_arguments()
 
     if not args.dotfiles_dir.exists():

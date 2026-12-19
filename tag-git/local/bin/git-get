@@ -15,7 +15,6 @@ REMOTE_PATH_FORMATS = {
 
 
 def expand_url(url: str) -> str:
-    """Expand a shorthand URL to a full clone URL."""
     url = url.rstrip("/")
 
     if url.startswith(("https://", "git@", "ssh://")):
@@ -34,7 +33,6 @@ def expand_url(url: str) -> str:
 
 
 def parse_args() -> argparse.Namespace:
-    """Parse command-line arguments."""
     parser = argparse.ArgumentParser(
         description="Clone Git repositories into ~/Projects"
     )
@@ -47,7 +45,6 @@ def parse_args() -> argparse.Namespace:
 
 
 def resolve_repository(url: str) -> tuple[str, str, str]:
-    """Resolve an expanded URL to a clone URL, host, and local repository path."""
     # Convert SCP-style syntax for parsing without changing the supplied URL.
     remote = urlsplit(
         "ssh://" + url.replace(":", "/", 1) if url.startswith("git@") else url
@@ -78,7 +75,6 @@ def resolve_repository(url: str) -> tuple[str, str, str]:
 
 
 def parse_repository(value: str) -> tuple[str, str, str]:
-    """Convert repository input, reporting invalid URLs as argument errors."""
     try:
         return resolve_repository(expand_url(value))
     except ValueError as error:
@@ -86,7 +82,6 @@ def parse_repository(value: str) -> tuple[str, str, str]:
 
 
 def main() -> int:
-    """Command-line entry point."""
     args = parse_args()
 
     url, host, repository_path = args.url
