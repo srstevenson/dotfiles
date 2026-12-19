@@ -156,9 +156,9 @@
 "ui.text.info" = { fg = "base05" }
 "ui.virtual" = { fg = "base04" }
 "ui.virtual.indent-guide" = { fg = "base03" }
-"ui.virtual.inlay-hint" = { fg = "base03", bg = "base01" }
-"ui.virtual.inlay-hint.parameter" = { fg = "base03", bg = "base01" }
-"ui.virtual.inlay-hint.type" = { fg = "base03", bg = "base01" }
+"ui.virtual.inlay-hint" = { fg = "base03", modifiers = ["italic"] }
+"ui.virtual.inlay-hint.parameter" = { fg = "base03", modifiers = ["italic"] }
+"ui.virtual.inlay-hint.type" = { fg = "base03", modifiers = ["italic"] }
 "ui.virtual.jump-label" = { fg = "base0A", modifiers = ["bold"] }
 "ui.virtual.ruler" = { bg = "base01" }
 "ui.virtual.whitespace" = { fg = "base02" }
