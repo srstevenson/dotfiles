@@ -6,7 +6,7 @@ status is-interactive; or return
 
 set -g fish_greeting
 
-set -gx VISUAL nvim
+set -gx EDITOR nvim
 set -gx HOMEBREW_NO_ANALYTICS 1
 set -gx HOMEBREW_NO_GITHUB_API 1
 set -gx HOMEBREW_NO_INSECURE_REDIRECT 1
