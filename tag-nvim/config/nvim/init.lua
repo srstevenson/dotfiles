@@ -118,9 +118,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
--- goto_word
-vim.keymap.set({ "n", "x" }, "gw", require("goto_word").jump, { desc = "Go to word" })
-
 -- snacks.nvim
 vim.pack.add({ "https://github.com/folke/snacks.nvim" })
 require("snacks").setup({
