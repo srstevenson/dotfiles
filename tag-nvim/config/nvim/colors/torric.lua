@@ -178,19 +178,13 @@ vim.api.nvim_set_hl(0, "diffSubname", { fg = base0A })
 vim.api.nvim_set_hl(0, "pythonAttribute", { fg = base05 })
 vim.api.nvim_set_hl(0, "pythonDecorator", { fg = base0D })
 vim.api.nvim_set_hl(0, "pythonExceptions", { fg = base0E })
-vim.api.nvim_set_hl(0, "pythonInclude", { fg = base0E })
 vim.api.nvim_set_hl(0, "pythonOperator", { fg = base0E })
-vim.api.nvim_set_hl(0, "pythonRepeat", { fg = base0E })
-vim.api.nvim_set_hl(0, "pythonStatement", { fg = base0E })
 
 -- Legacy groups: Rust
 vim.api.nvim_set_hl(0, "rustEnumVariant", { fg = base0C })
 vim.api.nvim_set_hl(0, "rustLifetime", { fg = base0C })
-vim.api.nvim_set_hl(0, "rustMacro", { fg = base0C })
 vim.api.nvim_set_hl(0, "rustModPath", { fg = base0A })
 vim.api.nvim_set_hl(0, "rustSigil", { fg = base04 })
-vim.api.nvim_set_hl(0, "rustStorage", { fg = base0E })
-vim.api.nvim_set_hl(0, "rustType", { fg = base0A })
 
 -- Diagnostics
 vim.api.nvim_set_hl(0, "DiagnosticDeprecated", { strikethrough = true })
