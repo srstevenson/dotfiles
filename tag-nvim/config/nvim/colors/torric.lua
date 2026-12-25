@@ -36,68 +36,82 @@ vim.g.terminal_color_13 = base0E
 vim.g.terminal_color_14 = base0C
 vim.g.terminal_color_15 = base07
 
--- UI
-vim.api.nvim_set_hl(0, "ColorColumn", { bg = base01 })
-vim.api.nvim_set_hl(0, "ComplMatchIns", { fg = base0A, bg = base01, bold = true })
+-- Interface
 vim.api.nvim_set_hl(0, "Conceal", { fg = base0D, bg = base00 })
-vim.api.nvim_set_hl(0, "CurSearch", { fg = base01, bg = base09 })
+vim.api.nvim_set_hl(0, "Directory", { fg = base0D })
+vim.api.nvim_set_hl(0, "NonText", { fg = base02 })
+vim.api.nvim_set_hl(0, "Normal", { fg = base05, bg = base00 })
+vim.api.nvim_set_hl(0, "NormalNC", { fg = base05, bg = base00 })
+vim.api.nvim_set_hl(0, "SpecialKey", { fg = base03 })
+vim.api.nvim_set_hl(0, "Title", { fg = base08, bold = true })
+vim.api.nvim_set_hl(0, "WinSeparator", { fg = base02 })
+
+-- Cursor and selection
+vim.api.nvim_set_hl(0, "ColorColumn", { bg = base01 })
 vim.api.nvim_set_hl(0, "Cursor", { fg = base00, bg = base04 })
 vim.api.nvim_set_hl(0, "CursorColumn", { bg = base01 })
 vim.api.nvim_set_hl(0, "CursorLine", { bg = base01 })
+vim.api.nvim_set_hl(0, "MatchParen", { fg = base0A, bg = base02, bold = true })
+vim.api.nvim_set_hl(0, "TermCursor", { fg = base00, bg = base04 })
+vim.api.nvim_set_hl(0, "Visual", { bg = base02 })
+vim.api.nvim_set_hl(0, "lCursor", { fg = base00, bg = base04 })
+
+-- Line numbers, folds and signs
 vim.api.nvim_set_hl(0, "CursorLineFold", { bg = base00 })
 vim.api.nvim_set_hl(0, "CursorLineNr", { fg = base04, bg = base00 })
 vim.api.nvim_set_hl(0, "CursorLineSign", { bg = base00 })
-vim.api.nvim_set_hl(0, "Directory", { fg = base0D })
-vim.api.nvim_set_hl(0, "ErrorMsg", { fg = base08 })
-vim.api.nvim_set_hl(0, "FloatBorder", { fg = base02, bg = base01 })
-vim.api.nvim_set_hl(0, "FloatFooter", { fg = base04, bg = base01 })
-vim.api.nvim_set_hl(0, "FloatShadow", { bg = base01, blend = 80 })
-vim.api.nvim_set_hl(0, "FloatShadowThrough", { bg = base00, blend = 100 })
-vim.api.nvim_set_hl(0, "FloatTitle", { fg = base06, bg = base01, bold = true })
 vim.api.nvim_set_hl(0, "Folded", { fg = base04, bg = base01 })
 vim.api.nvim_set_hl(0, "LineNr", { fg = base03 })
-vim.api.nvim_set_hl(0, "MatchParen", { fg = base0A, bg = base02, bold = true })
+vim.api.nvim_set_hl(0, "SignColumn", { fg = base03, bg = base00 })
+
+-- Search and quickfix
+vim.api.nvim_set_hl(0, "CurSearch", { fg = base01, bg = base09 })
+vim.api.nvim_set_hl(0, "QuickFixLine", { bg = base01 })
+vim.api.nvim_set_hl(0, "Search", { fg = base01, bg = base0A })
+
+-- Messages
+vim.api.nvim_set_hl(0, "ErrorMsg", { fg = base08 })
 vim.api.nvim_set_hl(0, "ModeMsg", { fg = base06, bold = true })
 vim.api.nvim_set_hl(0, "MoreMsg", { fg = base0B })
 vim.api.nvim_set_hl(0, "MsgArea", { fg = base05, bg = base00 })
 vim.api.nvim_set_hl(0, "MsgSeparator", { fg = base02, bg = base00 })
-vim.api.nvim_set_hl(0, "NonText", { fg = base02 })
-vim.api.nvim_set_hl(0, "Normal", { fg = base05, bg = base00 })
-vim.api.nvim_set_hl(0, "NormalFloat", { fg = base05, bg = base01 })
-vim.api.nvim_set_hl(0, "NormalNC", { fg = base05, bg = base00 })
 vim.api.nvim_set_hl(0, "OkMsg", { fg = base0B })
+vim.api.nvim_set_hl(0, "Question", { fg = base0D })
+vim.api.nvim_set_hl(0, "WarningMsg", { fg = base0A })
+
+-- Completion and popup menus
+vim.api.nvim_set_hl(0, "ComplMatchIns", { fg = base0A, bg = base01, bold = true })
 vim.api.nvim_set_hl(0, "Pmenu", { fg = base05, bg = base01 })
 vim.api.nvim_set_hl(0, "PmenuMatch", { fg = base0A, bg = base01, bold = true })
 vim.api.nvim_set_hl(0, "PmenuMatchSel", { fg = base0A, bg = base02, bold = true })
 vim.api.nvim_set_hl(0, "PmenuSbar", { bg = base01 })
 vim.api.nvim_set_hl(0, "PmenuSel", { fg = base06, bg = base02 })
 vim.api.nvim_set_hl(0, "PmenuThumb", { bg = base02 })
-vim.api.nvim_set_hl(0, "Question", { fg = base0D })
-vim.api.nvim_set_hl(0, "QuickFixLine", { bg = base01 })
-vim.api.nvim_set_hl(0, "Search", { fg = base01, bg = base0A })
-vim.api.nvim_set_hl(0, "SignColumn", { fg = base03, bg = base00 })
-vim.api.nvim_set_hl(0, "SpecialKey", { fg = base03 })
+
+-- Floating windows
+vim.api.nvim_set_hl(0, "FloatBorder", { fg = base02, bg = base01 })
+vim.api.nvim_set_hl(0, "FloatFooter", { fg = base04, bg = base01 })
+vim.api.nvim_set_hl(0, "FloatShadow", { bg = base01, blend = 80 })
+vim.api.nvim_set_hl(0, "FloatShadowThrough", { bg = base00, blend = 100 })
+vim.api.nvim_set_hl(0, "FloatTitle", { fg = base06, bg = base01, bold = true })
+vim.api.nvim_set_hl(0, "NormalFloat", { fg = base05, bg = base01 })
+
+-- Status lines and tabs
 vim.api.nvim_set_hl(0, "StatusLine", { fg = base04, bg = base01 })
 vim.api.nvim_set_hl(0, "StatusLineNC", { fg = base03, bg = base01 })
 vim.api.nvim_set_hl(0, "TabLineFill", { fg = base04, bg = base01 })
 vim.api.nvim_set_hl(0, "TabLineSel", { fg = base06, bg = base00 })
-vim.api.nvim_set_hl(0, "TermCursor", { fg = base00, bg = base04 })
-vim.api.nvim_set_hl(0, "Title", { fg = base08, bold = true })
-vim.api.nvim_set_hl(0, "Visual", { bg = base02 })
-vim.api.nvim_set_hl(0, "WarningMsg", { fg = base0A })
 vim.api.nvim_set_hl(0, "WinBar", { fg = base06, bg = base01 })
 vim.api.nvim_set_hl(0, "WinBarNC", { fg = base03, bg = base01 })
-vim.api.nvim_set_hl(0, "WinSeparator", { fg = base02 })
-vim.api.nvim_set_hl(0, "lCursor", { fg = base00, bg = base04 })
 
 -- Diffs
 vim.api.nvim_set_hl(0, "Added", { fg = base0B })
 vim.api.nvim_set_hl(0, "Changed", { fg = base0D })
-vim.api.nvim_set_hl(0, "Removed", { fg = base08 })
 vim.api.nvim_set_hl(0, "DiffAdd", { fg = base0B, bg = base01 })
 vim.api.nvim_set_hl(0, "DiffChange", { fg = base0D, bg = base01 })
 vim.api.nvim_set_hl(0, "DiffDelete", { fg = base08, bg = base01 })
 vim.api.nvim_set_hl(0, "DiffText", { fg = base0D, bg = base02 })
+vim.api.nvim_set_hl(0, "Removed", { fg = base08 })
 
 -- Spell checking
 vim.api.nvim_set_hl(0, "SpellBad", { undercurl = true, sp = base08 })
@@ -141,7 +155,6 @@ vim.api.nvim_set_hl(0, "diffOldFile", { fg = base08 })
 vim.api.nvim_set_hl(0, "diffSubname", { fg = base0A })
 
 -- Syntax: Python
-vim.api.nvim_set_hl(0, "pythonAttribute", { fg = base05 })
 vim.api.nvim_set_hl(0, "pythonDecorator", { fg = base0D })
 vim.api.nvim_set_hl(0, "pythonExceptions", { fg = base0E })
 vim.api.nvim_set_hl(0, "pythonOperator", { fg = base0E })
