@@ -129,7 +129,7 @@ vim.api.nvim_set_hl(0, "SpellRare", { undercurl = true, sp = base0D })
 -- Snippets
 vim.api.nvim_set_hl(0, "SnippetTabstop", { fg = base0A, bg = base02, bold = true })
 
--- Legacy syntax
+-- Standard highlight groups
 vim.api.nvim_set_hl(0, "Boolean", { fg = base09 })
 vim.api.nvim_set_hl(0, "Character", { fg = base0B })
 vim.api.nvim_set_hl(0, "Comment", { fg = base04, italic = true })
@@ -166,7 +166,7 @@ vim.api.nvim_set_hl(0, "VisualNOS", { bg = base02 })
 vim.api.nvim_set_hl(0, "WarningMsg", { fg = base0A })
 vim.api.nvim_set_hl(0, "WildMenu", { fg = base06, bg = base02 })
 
--- Legacy groups: diff
+-- Syntax: diff
 vim.api.nvim_set_hl(0, "diffFile", { bold = true })
 vim.api.nvim_set_hl(0, "diffIndexLine", { fg = base09 })
 vim.api.nvim_set_hl(0, "diffLine", { fg = base0A })
@@ -174,13 +174,13 @@ vim.api.nvim_set_hl(0, "diffNewFile", { fg = base0B })
 vim.api.nvim_set_hl(0, "diffOldFile", { fg = base08 })
 vim.api.nvim_set_hl(0, "diffSubname", { fg = base0A })
 
--- Legacy groups: Python
+-- Syntax: Python
 vim.api.nvim_set_hl(0, "pythonAttribute", { fg = base05 })
 vim.api.nvim_set_hl(0, "pythonDecorator", { fg = base0D })
 vim.api.nvim_set_hl(0, "pythonExceptions", { fg = base0E })
 vim.api.nvim_set_hl(0, "pythonOperator", { fg = base0E })
 
--- Legacy groups: Rust
+-- Syntax: Rust
 vim.api.nvim_set_hl(0, "rustEnumVariant", { fg = base0C })
 vim.api.nvim_set_hl(0, "rustLifetime", { fg = base0C })
 vim.api.nvim_set_hl(0, "rustModPath", { fg = base0A })
