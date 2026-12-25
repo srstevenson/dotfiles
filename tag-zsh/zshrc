@@ -16,7 +16,7 @@ SAVEHIST=10000
 
 # Environment
 typeset -U path
-path=(~/bin ~/.local/bin ~/.cargo/bin /opt/homebrew/bin(N) $path)
+path=(~/bin ~/.local/bin ~/.cargo/bin ~/go/bin /opt/homebrew/bin(N) $path)
 
 export EDITOR="nvim"
 export LESS="FRX"

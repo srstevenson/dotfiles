@@ -1,6 +1,6 @@
 # Run `fish_config theme save none` once to persist theme.
 
-fish_add_path -P ~/.local/bin /opt/homebrew/bin
+fish_add_path -P ~/.local/bin ~/go/bin /opt/homebrew/bin
 
 status is-interactive; or return
 
