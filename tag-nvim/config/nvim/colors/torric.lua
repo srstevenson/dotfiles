@@ -14,9 +14,8 @@ local base0C = "#8abeb7"
 local base0D = "#81a2be"
 local base0E = "#b294bb"
 
+vim.opt.background = "dark"
 vim.cmd.highlight("clear")
-vim.cmd.syntax("reset")
-
 vim.g.colors_name = "torric"
 
 -- Terminal colours
