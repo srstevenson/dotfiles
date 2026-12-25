@@ -21,6 +21,7 @@ vim.opt.softtabstop = -1
 vim.opt.spelllang = "en_gb"
 vim.opt.splitbelow = true
 vim.opt.splitright = true
+vim.opt.tabstop = 4
 
 -- Diagnostics
 vim.diagnostic.config({
