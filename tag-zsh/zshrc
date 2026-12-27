@@ -76,9 +76,18 @@ zstyle ':completion:*' rehash true
 # Prompt
 autoload -Uz vcs_info
 
+_in_jj_workspace() {
+  local dir=$PWD
+  while [[ ! -d $dir/.jj ]]; do
+    [[ $dir == / ]] && return 1
+    dir=${dir:h}
+  done
+}
+
 _precmd_vcs() {
   local info
-  if (( $+commands[jj] )) && info=$(jj log </dev/null 2>/dev/null --no-graph --color=never --revisions @ \
+  if (( $+commands[jj] )) && _in_jj_workspace && info=$(jj log </dev/null 2>/dev/null \
+    --no-graph --color=never --revisions @ \
     --template '
       separate(" ",
         "%F{magenta}%B" ++ change_id.shortest(8) ++ "%b%f",
