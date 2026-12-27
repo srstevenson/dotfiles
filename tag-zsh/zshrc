@@ -105,7 +105,7 @@ add-zsh-hook precmd _precmd_vcs
 }
 
 +vi-git-untracked() {
-  if [[ -n $(git ls-files --others --exclude-standard 2>/dev/null) ]]; then
+  if [[ -n $(git ls-files --others --exclude-standard -- ':/' 2>/dev/null) ]]; then
     hook_com[unstaged]+='%F{red}%B?%b%f'
   fi
 }
