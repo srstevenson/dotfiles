@@ -139,7 +139,7 @@ cdr() {
 
 opf() {
   local item="$(rg --files | fzy)"
-  [[ -n "$item" ]] && open "$item"
+  [[ -n "$item" ]] && open "./$item"
 }
 
 # Aliases
