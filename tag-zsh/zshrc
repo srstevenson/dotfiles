@@ -149,8 +149,8 @@ opf() {
 
 # Aliases
 alias ls="ls --color=auto -h"
-alias ll="ls --color=auto -hl"
-alias la="ls --color=auto -Ahl"
+alias ll="ls -l"
+alias la="ls -Al"
 
 alias rg="rg -S"
 
