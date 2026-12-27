@@ -30,7 +30,7 @@ autoload -Uz add-zsh-hook
 _set_title() { printf '\e]0;%s\a' "${1//[[:cntrl:]]/}" }
 
 _precmd_title() {
-  local current_pwd=${(Q)${(D)PWD}}
+  local current_pwd=${(%):-%~}
 
   if [[ $current_pwd != [/~] ]]; then
     local abbreviated=${(j:/:M)${(s:/:)current_pwd}##.#?}
