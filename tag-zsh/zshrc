@@ -27,8 +27,10 @@ export HOMEBREW_NO_INSECURE_REDIRECT=1
 # Title
 autoload -Uz add-zsh-hook
 
-prompt_pwd() {
-  local current_pwd=${(D)PWD}
+_set_title() { printf '\e]0;%s\a' "${1//[[:cntrl:]]/}" }
+
+_precmd_title() {
+  local current_pwd=${(Q)${(D)PWD}}
 
   if [[ $current_pwd != [/~] ]]; then
     local abbreviated=${(j:/:M)${(s:/:)current_pwd}##.#?}
@@ -36,13 +38,11 @@ prompt_pwd() {
     current_pwd="${${abbreviated:h}%/}/${current_pwd:t}"
   fi
 
-  print -r -- "${current_pwd//\%/%%}"
+  _set_title "$current_pwd"
 }
-
-_precmd_title() { print -Pn "\e]0;$(prompt_pwd)\a" }
 add-zsh-hook precmd _precmd_title
 
-_preexec_title() { print -Pn "\e]0;${2//\%/%%}\a" }
+_preexec_title() { _set_title "$2" }
 add-zsh-hook preexec _preexec_title
 
 # Keybindings
