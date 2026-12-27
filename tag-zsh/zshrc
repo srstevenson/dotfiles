@@ -107,19 +107,15 @@ _precmd_vcs() {
 }
 add-zsh-hook precmd _precmd_vcs
 
-+vi-git-stashed() {
++vi-git-status() {
   if git rev-parse --verify --quiet refs/stash >/dev/null; then
     hook_com[misc]+='%F{red}%B≡%b%f'
   fi
-}
 
-+vi-git-untracked() {
-  if [[ -n $(git ls-files --others --exclude-standard -- ':/' 2>/dev/null) ]]; then
+  if git ls-files --others --exclude-standard --error-unmatch -- ':/' &>/dev/null; then
     hook_com[unstaged]+='%F{red}%B?%b%f'
   fi
-}
 
-+vi-git-status-separator() {
   if [[ -n ${hook_com[staged]}${hook_com[unstaged]}${hook_com[misc]} ]]; then
     hook_com[staged]=" ${hook_com[staged]}"
   fi
@@ -131,7 +127,7 @@ zstyle ':vcs_info:*' formats ' %F{magenta}%B%b%%b%f%c%u%m'
 zstyle ':vcs_info:*' actionformats ' %F{magenta}%B%b%%b%f|%a%c%u%m'
 zstyle ':vcs_info:*' unstagedstr '%F{yellow}%B!%b%f'
 zstyle ':vcs_info:*' stagedstr '%F{green}%B±%b%f'
-zstyle ':vcs_info:git+set-message:*' hooks git-stashed git-untracked git-status-separator
+zstyle ':vcs_info:git+set-message:*' hooks git-status
 
 PROMPT='%B%F{cyan}%1~%f%b${vcs_prompt}%(1j. %B%F{8}&%f%b.) %(?:%F{green}:%F{red})❯%f '
 
