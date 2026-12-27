@@ -79,8 +79,8 @@
 "markup.normal" = { fg = "base05" }
 "markup.quote" = { fg = "base04", modifiers = ["italic"] }
 "markup.raw" = { fg = "base04" }
-"markup.raw.block" = { fg = "base04" }
-"markup.raw.inline" = { fg = "base0B" }
+"markup.raw.block" = { fg = "base05" }
+"markup.raw.inline" = { fg = "base05" }
 "markup.strikethrough" = { modifiers = ["crossed_out"] }
 "markup.underline" = { underline = { style = "line" } }
 
