@@ -1,14 +1,11 @@
 function fish_title -d 'Write out the terminal title'
     set -l command $argv[1]
-    if not set -q argv[1]
-        set command (status current-command)
-    end
+    set -q argv[1]; or set command (status current-command)
 
-    test "$command" = fish; and set -e command
-
-    if test -n "$command"
-        echo -- "$command"
-    else
-        prompt_pwd
+    switch "$command"
+        case '' fish
+            prompt_pwd
+        case '*'
+            echo -- "$command"
     end
 end
