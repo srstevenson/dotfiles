@@ -87,7 +87,7 @@ _in_jj_workspace() {
 _precmd_vcs() {
   local info
   if (( $+commands[jj] )) && _in_jj_workspace && info=$(jj log </dev/null 2>/dev/null \
-    --no-graph --color=never --revisions @ \
+    --ignore-working-copy --no-graph --color=never --revisions @ \
     --template '
       separate(" ",
         "%F{magenta}%B" ++ change_id.shortest(8) ++ "%b%f",

@@ -8,7 +8,7 @@ function fish_jj_prompt -d 'Print the Jujutsu prompt'
     end
 
     jj log </dev/null 2>/dev/null \
-        --no-pager --no-graph --color=always --revisions @ \
+        --ignore-working-copy --no-pager --no-graph --color=always --revisions @ \
         --config 'colors."prompt changed"={fg="green", bold=true}' \
         --template '
             " " ++ separate(" ",
