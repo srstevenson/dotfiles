@@ -19,3 +19,5 @@ auto-format = true
 name = "toml"
 auto-format = true
 language-servers = ["tombi"]
+# Use CLI formatter to work around https://github.com/helix-editor/helix/issues/16575
+formatter = { command = "tombi", args = ["format", "-"] }
