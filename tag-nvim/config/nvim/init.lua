@@ -90,7 +90,14 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 
 -- LSP
 vim.pack.add({ "https://github.com/neovim/nvim-lspconfig" })
-vim.lsp.enable({ "fish_lsp", "lua_ls", "ruff", "rumdl", "rust_analyzer", "tombi", "ty" })
+vim.lsp.config("rledger", {
+  cmd = { "rledger-lsp" },
+  filetypes = { "beancount" },
+  root_dir = function(bufnr, on_dir)
+    on_dir(vim.fs.root(bufnr, ".git") or vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr)))
+  end,
+})
+vim.lsp.enable({ "fish_lsp", "lua_ls", "rledger", "ruff", "rumdl", "rust_analyzer", "tombi", "ty" })
 
 vim.api.nvim_create_autocmd("LspAttach", {
   group = user_autocmds,
