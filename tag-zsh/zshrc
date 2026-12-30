@@ -21,7 +21,6 @@ path=(~/bin ~/.local/bin ~/.cargo/bin ~/go/bin /opt/homebrew/bin(N) $path)
 export EDITOR="nvim"
 export LESS="FRX"
 export HOMEBREW_NO_ANALYTICS=1
-export HOMEBREW_NO_GITHUB_API=1
 export HOMEBREW_NO_INSECURE_REDIRECT=1
 
 # Title
