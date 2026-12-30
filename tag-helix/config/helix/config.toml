@@ -17,6 +17,4 @@ hidden = false
 enable = true
 
 [editor.whitespace.render]
-nbsp = "all"
-nnbsp = "all"
 tab = "all"
