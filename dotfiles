@@ -1,0 +1,163 @@
+#!/usr/bin/env bash
+
+set -u
+unset CDPATH
+shopt -s dotglob nullglob
+
+script=${BASH_SOURCE[0]}
+[[ $script == */* ]] || script=./$script
+repo=$(cd -P -- "${script%/*}" && pwd) || exit 1
+home=$(cd -P -- "${HOME:?}" && pwd) || exit 1
+if [[ $home == / ]]; then
+  printf 'dotfiles: refusing to use / as HOME\n' >&2
+  exit 1
+fi
+
+usage() {
+  printf '%s\n' 'Usage: dotfiles install' '       dotfiles import TAG FILE...'
+}
+
+usage_error() {
+  usage >&2
+  exit 2
+}
+
+path_error() {
+  local message=$1 path=$2
+  case $path in
+    "$repo"/*) path=${path#"$repo"/} ;;
+    "$home"/*) path="~${path#"$home"}" ;;
+  esac
+  printf 'dotfiles: %s: %s\n' "$message" "$path" >&2
+}
+
+check_parent_dirs() {
+  local root=$1 dir=${2%/*}
+  while [[ -n $dir && $dir != "$root" ]]; do
+    if [[ -L $dir ]]; then
+      path_error 'symlinked directory' "$dir"
+      return 1
+    fi
+    dir=${dir%/*}
+  done
+}
+
+prepare_destination() {
+  local path=$1 dir=${1%/*}
+  if [[ -e $path || -L $path ]]; then
+    path_error 'already exists' "$path"
+    return 1
+  fi
+  [[ -d $dir ]] || mkdir -p "$dir"
+}
+
+is_linked() {
+  local repo_file=$1 home_file=$2
+  [[ -L $home_file && ! -L $repo_file && $home_file -ef $repo_file ]]
+}
+
+log_link() {
+  local state=$1 repo_file=$2 home_file=$3
+  printf '%s: ~%s -> %s\n' "$state" "${home_file#"$home"}" "${repo_file#"$repo"/}"
+}
+
+link_file() {
+  local repo_file=$1 home_file=$2
+  prepare_destination "$home_file" || return 1
+  ln -s "$repo_file" "$home_file" || return 1
+  log_link created "$repo_file" "$home_file"
+}
+
+install_file() {
+  local repo_file=$1 home_file
+  home_file=$home/.${repo_file#"$repo"/tag-*/}
+
+  check_parent_dirs "$home" "$home_file" || return 1
+  if is_linked "$repo_file" "$home_file"; then
+    log_link unchanged "$repo_file" "$home_file"
+  else
+    link_file "$repo_file" "$home_file"
+  fi
+}
+
+install_tree() {
+  local path status=0
+  for path in "$@"; do
+    if [[ -L $path ]]; then
+      path_error 'repository symlink' "$path"
+      status=1
+    elif [[ -d $path ]]; then
+      install_tree "$path"/* || status=1
+    elif [[ -f $path && $path == "$repo"/tag-*/* ]]; then
+      install_file "$path" || status=1
+    fi
+  done
+  return "$status"
+}
+
+cd_to_parent() {
+  local path=$1 dir
+  [[ $path == /* ]] || path=$PWD/$path
+
+  # HOME may use an alias such as /var while PWD uses /private/var.
+  if [[ $path == "${HOME%/}"/* ]]; then
+    path=$home/${path#"${HOME%/}"/}
+  fi
+  # Check the original path before cd resolves symlinks and .. components.
+  check_parent_dirs "$home" "$path" || return 1
+  dir=${path%/*}
+  cd -P -- "${dir:-/}"
+}
+
+# Keep each import's working directory local to that file.
+import_file() (
+  local tag_dir=$1 path=$2 home_file repo_file relative_path
+  cd_to_parent "$path" || return 1
+  home_file=$PWD/${path##*/}
+
+  if [[ $home_file != "$home"/.?* || $home_file == "$repo"/* || ! -f $home_file ]]; then
+    path_error 'expected a regular dotfile under ~' "$path"
+    return 1
+  fi
+
+  # Removing the leading dot must not create a . or .. path component.
+  relative_path=${home_file#"$home"/.}
+  if [[ $relative_path == ./* || $relative_path == ../* ]]; then
+    path_error 'invalid repository path' "$relative_path"
+    return 1
+  fi
+
+  repo_file=$tag_dir/$relative_path
+  check_parent_dirs "$repo" "$repo_file" || return 1
+  if is_linked "$repo_file" "$home_file"; then
+    return 0
+  fi
+  if [[ -L $home_file ]]; then
+    path_error 'unrelated symlink' "$home_file"
+    return 1
+  fi
+
+  prepare_destination "$repo_file" || return 1
+  mv "$home_file" "$repo_file" || return 1
+  link_file "$repo_file" "$home_file"
+)
+
+case ${1-} in
+  install)
+    (($# == 1)) || usage_error
+    install_tree "$repo"/tag-?*
+    ;;
+  import)
+    (($# >= 3)) || usage_error
+    [[ -n $2 && $2 != */* ]] || usage_error
+    tag_dir=$repo/tag-$2
+    shift 2
+    status=0
+    for file in "$@"; do
+      import_file "$tag_dir" "$file" || status=1
+    done
+    exit "$status"
+    ;;
+  -h | --help) usage ;;
+  *) usage_error ;;
+esac

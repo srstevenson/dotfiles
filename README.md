@@ -1,40 +1,36 @@
 # dotfiles
 
 This repository contains configuration files, managed using the included
-`dotfiles` script. Git and Python 3.9 or later are required.
+`dotfiles` script.
 
-Clone the repository, enter the directory, and symlink the files into place
-with:
+## Install
+
+Clone the repository and run `./dotfiles install` from the repository root:
 
 ```bash
 git clone https://github.com/srstevenson/dotfiles.git
 cd dotfiles
-./tag-bin/local/bin/dotfiles link
+./dotfiles install
 ```
 
-`dotfiles link` processes every tag, creates symlinks for missing files, and
-replaces identical copies with symlinks. Files with differing contents are
-reported as divergent and left unchanged.
+The script creates symlinks in the home directory for files in every `tag-*`
+directory. For example, `~/.zshrc` points to `tag-zsh/zshrc`.
 
-It also symlinks the `dotfiles` script to `~/.local/bin/dotfiles`, unless a
-conflicting file already exists. To run it without a full path, ensure
-`~/.local/bin` is on your `PATH`. The included fish and zsh configurations add
-this directory; restart your shell after linking to load the configuration.
+Run `./dotfiles install` again to link new files. It leaves correct symlinks in
+place and reports conflicts without overwriting anything, even if an existing
+file is identical to the copy in the repository.
 
-The following subcommands are available:
+## Import
 
-- `dotfiles import`: move dotfiles into the repository and replace the originals
-  with symlinks.
-- `dotfiles link`: symlink dotfiles from every tag to the home directory.
-- `dotfiles status`: list all managed dotfiles and their status.
-
-To view usage instructions and the available arguments for each subcommand, run:
+To add one or more dotfiles from the home directory, run
+`./dotfiles import TAG FILE...`. Use the tag name without the `tag-` prefix:
 
 ```bash
-dotfiles <subcommand> --help
+./dotfiles import zsh ~/.zprofile ~/.zlogin
 ```
 
-Tags are stored as directories named `tag-<name>`. The `import` subcommand
-requires `--tag`, which accepts either the bare tag name (e.g., `zsh`) or the
-full directory name (e.g., `tag-zsh`). Both `import` and `link` support
-`--dry-run` to preview changes without modifying files.
+This moves the files into `tag-zsh/` and replaces the originals with symlinks.
+It won't overwrite files already in the tag directory.
+
+The script removes the leading dot and preserves the rest of each path. For
+example, `~/.config/nvim/init.lua` becomes `tag-nvim/config/nvim/init.lua`.
