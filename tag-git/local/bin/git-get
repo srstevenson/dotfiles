@@ -7,15 +7,24 @@ invalid_url() {
   exit 2
 }
 
-usage='Usage: git get <url|user/project|project>'
-if [[ ${1-} == -h || ${1-} == --help ]]; then
-  printf '%s\n\nClone a Git repository into ~/Projects.\n' "$usage"
-  exit 0
-fi
-if [[ $# != 1 || $1 == -* ]]; then
-  printf '%s\n' "$usage" >&2
+usage() {
+  printf '%s\n' 'Usage: git get <url|user/project|project>'
+}
+
+usage_error() {
+  usage >&2
   exit 2
-fi
+}
+
+(($# == 1)) || usage_error
+case $1 in
+  -h | --help)
+    usage
+    printf '\nClone a Git repository into ~/Projects.\n'
+    exit 0
+    ;;
+  -*) usage_error ;;
+esac
 
 # Keep the original URL for unknown hosts. Parse all forms as authority/path.
 url=${1%/}
