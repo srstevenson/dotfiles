@@ -1,100 +1,73 @@
-#!/usr/bin/env python3
+#!/usr/bin/env bash
 
-import argparse
-import subprocess
-from pathlib import Path
-from urllib.parse import urlsplit
+set -euo pipefail
 
-REMOTE_PATH_FORMATS = {
-    "github.com": "{path}.git",
-    "gitlab.com": "{path}.git",
-    "codeberg.org": "{path}.git",
-    "gist.github.com": "{path}.git",
-    "git.sr.ht": "~{path}",
+invalid_url() {
+  printf 'error: expected a repository URL or GitHub shorthand\n' >&2
+  exit 2
 }
 
+usage='Usage: git get <url|user/project|project>'
+if [[ ${1-} == -h || ${1-} == --help ]]; then
+  printf '%s\n\nClone a Git repository into ~/Projects.\n' "$usage"
+  exit 0
+fi
+if [[ $# != 1 || $1 == -* ]]; then
+  printf '%s\n' "$usage" >&2
+  exit 2
+fi
 
-def expand_url(url: str) -> str:
-    url = url.rstrip("/")
+# Keep the original URL for unknown hosts. Parse all forms as authority/path.
+url=${1%/}
+[[ -n $url ]] || invalid_url
+case $1 in
+  https://* | ssh://*) remote=${url#*://} ;;
+  git@*)
+    [[ ${url%%/*} == *:* ]] || invalid_url
+    remote=${url/://}
+    ;;
+  *://*) invalid_url ;;
+  *)
+    remote=$url
+    if [[ $remote != */* ]]; then
+      remote=github.com/srstevenson/$remote
+    elif [[ ${remote%%/*} != *.* ]]; then
+      remote=github.com/$remote
+    fi
+    url=https://$remote
+    ;;
+esac
 
-    if url.startswith(("https://", "git@", "ssh://")):
-        return url
+[[ $remote == */* ]] || invalid_url
+authority=${remote%%/*}
+host=${authority##*@}
+host=${host%%:*}
+path=${remote#*/}
+path=${path#/}
+path=${path#\~}
+path=${path%.git}
+name=${path##*/}
+[[ -n $host && $name == *[!.]* ]] || invalid_url
+[[ /$host/$path/ != */../* ]] || invalid_url
 
-    if "/" not in url:
-        return f"https://github.com/srstevenson/{url}"
+remote_path=
+case $host in
+  github.com | gitlab.com | codeberg.org) remote_path=$path.git ;;
+  gist.github.com)
+    path=$name
+    remote_path=$name.git
+    ;;
+  git.sr.ht) remote_path="~$path" ;;
+esac
 
-    head, tail = url.split("/", maxsplit=1)
+if [[ -n $remote_path ]]; then
+  if [[ $url == ssh://* ]]; then
+    url=ssh://$authority/$remote_path
+  else
+    url=git@$host:$remote_path
+  fi
+fi
 
-    if "." in head:
-        # Assume `head` is a hostname if it contains `.`.
-        return f"https://{head}/{tail}"
-
-    return f"https://github.com/{url}"
-
-
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Clone Git repositories into ~/Projects"
-    )
-    parser.add_argument(
-        "url",
-        type=parse_repository,
-        help="remote URL or GitHub shorthand (`project` or `user/project`)",
-    )
-    return parser.parse_args()
-
-
-def resolve_repository(url: str) -> tuple[str, str, str]:
-    # Convert SCP-style syntax for parsing without changing the supplied URL.
-    remote = urlsplit(
-        "ssh://" + url.replace(":", "/", 1) if url.startswith("git@") else url
-    )
-    host = remote.hostname
-    if host is None or not remote.path.strip("/"):
-        message = "Expected a hostname and repository path"
-        raise ValueError(message)
-
-    path = remote.path.lstrip("/").lstrip("~").removesuffix(".git")
-
-    if host == "gist.github.com":
-        path = path.rsplit("/", maxsplit=1)[-1]
-
-    if host in REMOTE_PATH_FORMATS:
-        remote_path = REMOTE_PATH_FORMATS[host].format(path=path)
-        if url.startswith("ssh://"):
-            # Preserve explicit SSH users and ports.
-            url = remote._replace(path=f"/{remote_path}").geturl()
-        else:
-            url = f"git@{host}:{remote_path}"
-
-    return url, host, path
-
-
-def parse_repository(value: str) -> tuple[str, str, str]:
-    try:
-        return resolve_repository(expand_url(value))
-    except ValueError as error:
-        raise argparse.ArgumentTypeError(str(error)) from error
-
-
-def main() -> int:
-    args = parse_args()
-
-    url, host, repository_path = args.url
-    path = Path(repository_path)
-    path = path.with_name(path.name.lstrip("."))
-
-    return subprocess.run(  # noqa: S603
-        [  # noqa: S607
-            "git",
-            "clone",
-            "--recurse-submodules",
-            url,
-            Path.home().joinpath("Projects", host, path),
-        ],
-        check=False,
-    ).returncode
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+# Keep the local checkout visible even when the repository name starts with a dot.
+directory=${path%"$name"}${name#.}
+exec git clone --recurse-submodules "$url" "$HOME/Projects/$host/$directory"
