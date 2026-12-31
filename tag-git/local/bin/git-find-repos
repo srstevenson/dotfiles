@@ -24,7 +24,7 @@ walk() {
 path=${1:-$HOME/Projects}
 
 if [[ ! -d $path ]]; then
-  printf 'error: %s is not a directory\n' "$path" >&2
+  printf 'git-find-repos: %s is not a directory\n' "$path" >&2
   exit 1
 fi
 

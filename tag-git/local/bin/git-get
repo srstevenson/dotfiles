@@ -3,7 +3,7 @@
 set -euo pipefail
 
 invalid_url() {
-  printf 'error: expected a repository URL or GitHub shorthand\n' >&2
+  printf 'git-get: expected a repository URL or GitHub shorthand\n' >&2
   exit 2
 }
 
