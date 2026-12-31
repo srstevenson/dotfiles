@@ -5,13 +5,25 @@ set -euo pipefail
 git remote | while read -r remote; do
   git remote get-url --all --push "$remote" | while read -r url; do
     # Convert the push URL to the repository's HTTPS page on the forge.
-    url="${url%.git}"
-    url="${url#https://}"
-    url="${url#ssh://}"
-    url="${url#git@}"
-    url="${url/://}"
-    url="https://$url"
+    url=${url%/}
+    case $url in
+      https://* | ssh://*) remote_url=${url#*://} ;;
+      *://*) continue ;;
+      git@*:*) remote_url=${url/://} ;;
+      *) continue ;;
+    esac
 
-    open "$url"
+    [[ $remote_url == */* ]] || continue
+    authority=${remote_url%%/*}
+    host=${authority##*@}
+    if [[ $url == ssh://* ]]; then
+      host=${host%%:*}
+    fi
+    path=${remote_url#*/}
+    path=${path#/}
+    path=${path%.git}
+    [[ -n $host && -n $path ]] || continue
+
+    open "https://$host/$path"
   done
 done
