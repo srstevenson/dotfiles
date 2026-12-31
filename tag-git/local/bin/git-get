@@ -78,5 +78,15 @@ if [[ -n $remote_path ]]; then
 fi
 
 # Keep the local checkout visible even when the repository name starts with a dot.
-directory=${path%"$name"}${name#.}
-exec git clone --recurse-submodules "$url" "$HOME/Projects/$host/$directory"
+destination=$HOME/Projects/$host/${path%"$name"}${name#.}
+
+dir=$destination
+while [[ $dir != "$HOME" ]]; do
+  if [[ -L $dir ]]; then
+    printf 'git-get: symlinked directory: %s\n' "$dir" >&2
+    exit 1
+  fi
+  dir=${dir%/*}
+done
+
+exec git clone --recurse-submodules "$url" "$destination"
