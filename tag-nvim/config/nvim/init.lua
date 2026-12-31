@@ -10,7 +10,7 @@ vim.opt.grepprg = "rg --smart-case --vimgrep --hidden --glob=!.git"
 vim.opt.ignorecase = true
 vim.opt.linebreak = true
 vim.opt.list = true
-vim.opt.listchars = { tab = "→ ", trail = "·", nbsp = "⍽" }
+vim.opt.listchars = { tab = "→ ", trail = "·" }
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.scrolloff = 5
