@@ -55,8 +55,6 @@ def resolve_repository(url: str) -> tuple[str, str, str]:
         raise ValueError(message)
 
     path = remote.path.lstrip("/").lstrip("~").removesuffix(".git")
-    owner = path.partition("/")[0]
-    use_ssh = remote.scheme == "ssh" or owner == "srstevenson"
 
     if host == "gist.github.com":
         path = path.rsplit("/", maxsplit=1)[-1]
@@ -66,10 +64,8 @@ def resolve_repository(url: str) -> tuple[str, str, str]:
         if url.startswith("ssh://"):
             # Preserve explicit SSH users and ports.
             url = remote._replace(path=f"/{remote_path}").geturl()
-        elif use_ssh:
-            url = f"git@{host}:{remote_path}"
         else:
-            url = f"https://{host}/{remote_path}"
+            url = f"git@{host}:{remote_path}"
 
     return url, host, path
 
