@@ -78,24 +78,19 @@ install_tree() {
 
 # Keep each import's working directory local to that file.
 import_file() (
-  local tag_dir=$1 path=$2 home_file repo_file relative_path
+  local tag_dir=$1 path=$2 home_file repo_file
   [[ $path == /* ]] || path=$PWD/$path
   cd -P -- "${path%/*}" || return 1
   home_file=$PWD/${path##*/}
 
-  if [[ $home_file != "$home"/.?* || $home_file == "$repo"/* || ! -f $home_file ]]; then
+  # Stripping the leading dot from .../ would escape the tag directory.
+  if [[ $home_file != "$home"/.?* || $home_file == "$home"/.../* ||
+    $home_file == "$repo"/* || ! -f $home_file ]]; then
     path_error 'expected a regular dotfile under ~' "$path"
     return 1
   fi
 
-  # Removing the leading dot must not create a . or .. path component.
-  relative_path=${home_file#"$home"/.}
-  if [[ $relative_path == ./* || $relative_path == ../* ]]; then
-    path_error 'invalid repository path' "$relative_path"
-    return 1
-  fi
-
-  repo_file=$tag_dir/$relative_path
+  repo_file=$tag_dir/${home_file#"$home"/.}
   if is_linked "$repo_file" "$home_file"; then
     return 0
   fi
