@@ -1,12 +1,9 @@
 #!/bin/bash
 
 set -u
-unset CDPATH
 shopt -s dotglob nullglob
 
-script=${BASH_SOURCE[0]}
-[[ $script == */* ]] || script=./$script
-repo=$(cd -P -- "${script%/*}" && pwd) || exit 1
+repo=$PWD
 home=${HOME:?}
 
 usage() {
