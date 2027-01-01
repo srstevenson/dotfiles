@@ -8,10 +8,6 @@ script=${BASH_SOURCE[0]}
 [[ $script == */* ]] || script=./$script
 repo=$(cd -P -- "${script%/*}" && pwd) || exit 1
 home=$(cd -P -- "${HOME:?}" && pwd) || exit 1
-if [[ $home == / ]]; then
-  printf 'dotfiles: refusing to use / as HOME\n' >&2
-  exit 1
-fi
 
 usage() {
   printf '%s\n' 'Usage: dotfiles install' '       dotfiles import TAG FILE...'
