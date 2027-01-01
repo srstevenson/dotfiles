@@ -7,7 +7,7 @@ shopt -s dotglob nullglob
 script=${BASH_SOURCE[0]}
 [[ $script == */* ]] || script=./$script
 repo=$(cd -P -- "${script%/*}" && pwd) || exit 1
-home=$(cd -P -- "${HOME:?}" && pwd) || exit 1
+home=${HOME:?}
 
 usage() {
   printf '%s\n' 'Usage: dotfiles install' '       dotfiles import TAG FILE...'
@@ -79,22 +79,11 @@ install_tree() {
   return "$status"
 }
 
-cd_to_parent() {
-  local path=$1 dir
-  [[ $path == /* ]] || path=$PWD/$path
-
-  # HOME may use an alias such as /var while PWD uses /private/var.
-  if [[ $path == "${HOME%/}"/* ]]; then
-    path=$home/${path#"${HOME%/}"/}
-  fi
-  dir=${path%/*}
-  cd -P -- "${dir:-/}"
-}
-
 # Keep each import's working directory local to that file.
 import_file() (
   local tag_dir=$1 path=$2 home_file repo_file relative_path
-  cd_to_parent "$path" || return 1
+  [[ $path == /* ]] || path=$PWD/$path
+  cd -P -- "${path%/*}" || return 1
   home_file=$PWD/${path##*/}
 
   if [[ $home_file != "$home"/.?* || $home_file == "$repo"/* || ! -f $home_file ]]; then
