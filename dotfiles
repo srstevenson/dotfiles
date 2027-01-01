@@ -31,17 +31,6 @@ path_error() {
   printf 'dotfiles: %s: %s\n' "$message" "$path" >&2
 }
 
-check_parent_dirs() {
-  local root=$1 dir=${2%/*}
-  while [[ -n $dir && $dir != "$root" ]]; do
-    if [[ -L $dir ]]; then
-      path_error 'symlinked directory' "$dir"
-      return 1
-    fi
-    dir=${dir%/*}
-  done
-}
-
 prepare_destination() {
   local path=$1 dir=${1%/*}
   if [[ -e $path || -L $path ]]; then
@@ -72,7 +61,6 @@ install_file() {
   local repo_file=$1 home_file
   home_file=$home/.${repo_file#"$repo"/tag-*/}
 
-  check_parent_dirs "$home" "$home_file" || return 1
   if is_linked "$repo_file" "$home_file"; then
     log_link unchanged "$repo_file" "$home_file"
   else
@@ -103,8 +91,6 @@ cd_to_parent() {
   if [[ $path == "${HOME%/}"/* ]]; then
     path=$home/${path#"${HOME%/}"/}
   fi
-  # Check the original path before cd resolves symlinks and .. components.
-  check_parent_dirs "$home" "$path" || return 1
   dir=${path%/*}
   cd -P -- "${dir:-/}"
 }
@@ -128,7 +114,6 @@ import_file() (
   fi
 
   repo_file=$tag_dir/$relative_path
-  check_parent_dirs "$repo" "$repo_file" || return 1
   if is_linked "$repo_file" "$home_file"; then
     return 0
   fi
