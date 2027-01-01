@@ -7,20 +7,17 @@ invalid_url() {
   exit 2
 }
 
-usage() {
-  printf '%s\n' 'Usage: git get <url|user/project|project>'
-}
+usage='Usage: git get <url|user/project|project>'
 
 usage_error() {
-  usage >&2
+  printf '%s\n' "$usage" >&2
   exit 2
 }
 
 (($# == 1)) || usage_error
 case $1 in
   -h | --help)
-    usage
-    printf '\nClone a Git repository into ~/Projects.\n'
+    printf '%s\n\nClone a Git repository into ~/Projects.\n' "$usage"
     exit 0
     ;;
   -*) usage_error ;;
